@@ -22,7 +22,10 @@ app = FastAPI(title="TensorVeil Dashboard", version="0.2.0")
 app.mount("/static", StaticFiles(directory=WEB_DIR), name="static")
 
 _lock = Lock()
-_coordinator = Coordinator(\n    parameter_count=4,\n    db_path=os.getenv("TENSORVEIL_DB_PATH", "tensorveil.db"),\n)
+_coordinator = Coordinator(
+    parameter_count=4,
+    db_path=os.getenv("TENSORVEIL_DB_PATH", "tensorveil.db"),
+)
 _state: dict = {
     "status": "ready",
     "round": 0,
