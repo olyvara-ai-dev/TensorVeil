@@ -7,6 +7,7 @@ Privacy-preserving AI infrastructure — **Intelligence without exposure.**
 - Local federated-learning simulation with weighted model aggregation.
 - FastAPI dashboard and model-training visualization.
 - Development coordinator API for registering independent clients and collecting per-round model updates.
+- Standard-library Python node client for authenticated coordinator communication.
 - Bearer-token authentication for coordinator/node endpoints.
 - Validation for client identity, round sequence, update dimensions, sample counts, and finite model parameters.
 
@@ -39,6 +40,34 @@ Authenticated endpoints:
 Send the token as an HTTP header: `Authorization: Bearer YOUR_TOKEN`.
 
 A round completes when every registered node has submitted exactly one valid update. The coordinator applies sample-count-weighted averaging.
+
+## Use the Python node client
+
+The `NodeClient` wraps the authenticated HTTP API. It uses only the Python standard library:
+
+```python
+import os
+from tensorveil.node import NodeClient
+
+node = NodeClient(
+    base_url="http://localhost:8001",
+    token=os.environ["TENSORVEIL_NODE_TOKEN"],
+)
+
+node.register("node_a")
+state = node.state()
+print("Current round:", state["round"])
+
+result = node.submit_update(
+    client_id="node_a",
+    round_number=state["round"],
+    weights=[0.1, 0.2, 0.3, 0.4],
+    num_examples=100,
+)
+print("Round completed:", result["round_completed"])
+```
+
+Use HTTPS outside local development. Do not print, commit, or share the token. The client does not encrypt model updates or provide secure aggregation.
 
 ## Important security limitations
 
