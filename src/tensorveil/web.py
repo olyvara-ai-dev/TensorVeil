@@ -114,7 +114,7 @@ def coordinator_state() -> dict:
     return _coordinator.snapshot()
 
 
-@app.post("/api/nodes/register", dependencies=[require_node_token])
+@app.post("/api/nodes/register", dependencies=[Depends(require_node_token)])
 def register_node(request: NodeRegistration) -> dict:
     try:
         return _coordinator.register(request.client_id)
@@ -122,7 +122,7 @@ def register_node(request: NodeRegistration) -> dict:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
 
 
-@app.post("/api/nodes/update", dependencies=[require_node_token])
+@app.post("/api/nodes/update", dependencies=[Depends(require_node_token)])
 def submit_node_update(request: NodeUpdate) -> dict:
     try:
         return _coordinator.submit(
