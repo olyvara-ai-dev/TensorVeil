@@ -54,3 +54,48 @@ def test_stale_round_is_rejected():
     coordinator.register("node_a")
     with pytest.raises(ValueError, match="Expected round"):
         coordinator.submit("node_a", 2, [0.0] * 4, 10)
+
+
+
+def test_registered_clients_and_model_state_survive_restart(tmp_path):
+    database = tmp_path / "coordinator.sqlite3"
+    first = Coordinator(parameter_count=2, db_path=database)
+    first.register("node_a")
+    first.register("node_b")
+    first.submit("node_a", 1, [2.0, 4.0], 2)
+
+    restarted = Coordinator(parameter_count=2, db_path=database)
+    state = restarted.snapshot()
+    assert state["round"] == 1
+    assert state["registered_clients"] == ["node_a", "node_b"]
+    assert state["pending_clients"] == ["node_a"]
+
+    result = restarted.submit("node_b", 1, [6.0, 8.0], 2)
+    assert result["round_completed"] is True
+    np.testing.assert_allclose(result["global_weights"], [4.0, 6.0])
+
+    after_second_restart = Coordinator(parameter_count=2, db_path=database)
+    final_state = after_second_restart.snapshot()
+    assert final_state["round"] == 2
+    assert final_state["history"][0]["participants"] == 2
+    np.testing.assert_allclose(final_state["global_weights"], [4.0, 6.0])
+
+
+def test_database_rejects_different_parameter_count(tmp_path):
+    database = tmp_path / "coordinator.sqlite3"
+    Coordinator(parameter_count=2, db_path=database).register("node_a")
+
+    with pytest.raises(ValueError, match="parameter_count"):
+        Coordinator(parameter_count=4, db_path=database)
+
+
+def test_database_persists_pending_update_without_completing_round(tmp_path):
+    database = tmp_path / "coordinator.sqlite3"
+    coordinator = Coordinator(parameter_count=2, db_path=database)
+    coordinator.register("node_a")
+    coordinator.register("node_b")
+    coordinator.submit("node_a", 1, [1.0, 2.0], 5)
+
+    restored = Coordinator(parameter_count=2, db_path=database)
+    with pytest.raises(ValueError, match="already submitted"):
+        restored.submit("node_a", 1, [3.0, 4.0], 5)
