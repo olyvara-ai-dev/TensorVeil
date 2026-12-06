@@ -88,6 +88,20 @@ print("Round completed:", result["round_completed"])
 
 Use HTTPS outside local development. Do not print, commit, or share the token. The client does not encrypt model updates or provide secure aggregation.
 
-## Important security limitations
+## Security status and limitations
 
-This is a development coordinator with in-memory state. It is not production-ready: it has no persistent database, TLS deployment configuration, organization identity lifecycle, rate limiting, replay-resistant signed updates, or secure aggregation. Bearer-token authentication protects the development endpoints but does not make model updates private. Federated learning alone does not guarantee privacy. Do not send real sensitive datasets or production model updates to this prototype.
+TensorVeil is currently a development prototype, not production-ready privacy infrastructure.
+
+- The coordinator receives and persists each node's plaintext model update before aggregation.
+- SQLite persistence provides continuity, not encryption or confidentiality.
+- The development API uses one shared bearer token; it does not yet provide distinct cryptographic node identities.
+- Production TLS deployment, rate limiting, replay-resistant signed updates, key management, differential privacy, and secure aggregation are not implemented.
+- Federated learning alone does not guarantee privacy. Even an aggregate can reveal information in some settings.
+
+Do not send real sensitive datasets, clinical information, or production model updates to this prototype.
+
+## Secure aggregation design
+
+The staged design, threat model, implementation boundaries, and acceptance criteria are documented in [Secure Aggregation Design Proposal](docs/SECURE_AGGREGATION_DESIGN.md).
+
+**Current status:** design proposal only. No secure-aggregation protocol is implemented or enabled.
