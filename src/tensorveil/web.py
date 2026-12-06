@@ -6,7 +6,7 @@ from pathlib import Path
 from threading import Lock
 
 import numpy as np
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -109,7 +109,7 @@ def train() -> dict:
         return dict(_state)
 
 
-@app.get("/api/coordinator/state", dependencies=[require_node_token])
+@app.get("/api/coordinator/state", dependencies=[Depends(require_node_token)])
 def coordinator_state() -> dict:
     return _coordinator.snapshot()
 
