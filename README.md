@@ -2,9 +2,13 @@
 
 Privacy-preserving AI infrastructure — **Intelligence without exposure.**
 
-## Core prototype
+## Current capabilities
 
-TensorVeil includes a local federated-learning simulation with weighted model aggregation and automated tests.
+- Local federated-learning simulation with weighted model aggregation.
+- FastAPI dashboard and model-training visualization.
+- Development coordinator API for registering independent clients and collecting per-round model updates.
+- Bearer-token authentication for coordinator/node endpoints.
+- Validation for client identity, round sequence, update dimensions, sample counts, and finite model parameters.
 
 ## Run the dashboard
 
@@ -13,10 +17,29 @@ python -m pip install -e ".[dev]"
 uvicorn tensorveil.web:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Open port **8000** in the GitHub Codespaces **Ports** tab and choose **Open in Browser**.
+Open port **8000** in the GitHub Codespaces **Ports** tab.
 
-The dashboard lets you launch the 20-round local simulation and view model parameter curves.
+## Enable the development node API
 
-## Current limitations
+Set a private token in your Codespaces terminal before starting the server:
 
-This is a development demo. Federated learning alone does not guarantee privacy. Secure aggregation, differential privacy, authenticated independent nodes, and production security controls are not implemented.
+```bash
+export TENSORVEIL_NODE_TOKEN="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
+uvicorn tensorveil.web:app --reload --host 0.0.0.0 --port 8000
+```
+
+Keep this token private. Do not commit it or paste it into source files.
+
+Authenticated endpoints:
+
+- `GET /api/coordinator/state`
+- `POST /api/nodes/register` with JSON `{"client_id":"node_a"}`
+- `POST /api/nodes/update` with JSON containing `client_id`, `round_number`, `weights` (four numbers), and `num_examples`
+
+Send the token as an HTTP header: `Authorization: Bearer YOUR_TOKEN`.
+
+A round completes when every registered node has submitted exactly one valid update. The coordinator applies sample-count-weighted averaging.
+
+## Important security limitations
+
+This is a development coordinator with in-memory state. It is not production-ready: it has no persistent database, TLS deployment configuration, organization identity lifecycle, rate limiting, replay-resistant signed updates, or secure aggregation. Bearer-token authentication protects the development endpoints but does not make model updates private. Federated learning alone does not guarantee privacy. Do not send real sensitive datasets or production model updates to this prototype.
