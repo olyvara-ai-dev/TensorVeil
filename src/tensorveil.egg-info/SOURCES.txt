@@ -1,0 +1,13 @@
+README.md
+pyproject.toml
+src/tensorveil/__init__.py
+src/tensorveil/aggregation.py
+src/tensorveil/client.py
+src/tensorveil/demo.py
+src/tensorveil.egg-info/PKG-INFO
+src/tensorveil.egg-info/SOURCES.txt
+src/tensorveil.egg-info/dependency_links.txt
+src/tensorveil.egg-info/entry_points.txt
+src/tensorveil.egg-info/requires.txt
+src/tensorveil.egg-info/top_level.txt
+tests/test_aggregation.py
