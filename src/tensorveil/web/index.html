@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <title>TensorVeil — Intelligence without exposure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/"><span class="brand-mark">T</span><span>tensor<span class="brand-light">veil</span><small>PRIVACY AI INFRASTRUCTURE</small></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <a class="nav active" href="/"><span>◫</span> Overview</a>
+      <div class="nav-label">PLATFORM</div>
+      <div class="nav muted"><span>⌘</span> Federated nodes <em>02</em></div>
+      <div class="nav muted"><span>◈</span> Model registry</div>
+      <div class="nav muted"><span>⛨</span> Privacy controls</div>
+      <div class="sidebar-bottom"><span class="status-dot"></span> CORE ENGINE <b>v0.1.0</b></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><span class="eyebrow">WORKSPACE / OVERVIEW</span><h1>Command center</h1></div><div class="top-right"><span class="live-pill"><i></i> SYSTEM READY</span><span class="avatar">TV</span></div></header>
+      <section class="welcome"><div><div class="eyebrow accent">TENSORVEIL CORE</div><h2>Intelligence without<br><span>exposure.</span></h2><p>Coordinate collaborative model training while keeping raw datasets at their source.</p></div><div class="welcome-orb"><div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div><div class="orb-core">T<span>V</span></div><div class="orb-caption">DISTRIBUTED<br>INTELLIGENCE</div></div></section>
+      <section class="metrics">
+        <article class="metric"><div class="metric-head">TRAINING ROUNDS <span>↗</span></div><div class="metric-value" id="roundValue">00 <small>/ 20</small></div><div class="metric-foot">Completed rounds</div></article>
+        <article class="metric"><div class="metric-head">CONNECTED NODES <span>⌘</span></div><div class="metric-value">02</div><div class="metric-foot"><i class="status-dot"></i> Simulated participants</div></article>
+        <article class="metric"><div class="metric-head">GLOBAL PARAMETERS <span>◈</span></div><div class="metric-value">04</div><div class="metric-foot">Model dimensions</div></article>
+        <article class="metric"><div class="metric-head">ENGINE STATUS <span>●</span></div><div class="metric-value compact" id="engineStatus">READY</div><div class="metric-foot">Federated learning demo</div></article>
+      </section>
+      <section class="content-grid">
+        <article class="panel chart-panel"><div class="panel-head"><div><span class="eyebrow">MODEL PERFORMANCE</span><h3>Training progression</h3></div><span class="tag">20 ROUNDS</span></div><div class="chart-wrap"><canvas id="trainingChart"></canvas></div><div class="chart-legend"><span><i class="legend-dot"></i> Parameter 1</span><span><i class="legend-dot second"></i> Parameter 2</span><span><i class="legend-dot third"></i> Parameter 3</span></div></article>
+        <article class="panel action-panel"><div class="panel-head"><div><span class="eyebrow">CONTROL PLANE</span><h3>Run simulation</h3></div><span class="play-icon">▶</span></div><p>Execute a 20-round federated training session using two simulated participants.</p><button id="runButton" class="primary-button"><span>▶</span> Run training</button><div class="progress-label"><span>SESSION PROGRESS</span><b id="progressText">0%</b></div><div class="progress-track"><div id="progressBar"></div></div><div class="run-note" id="runNote">Ready to initialize training sequence.</div></article>
+      </section>
+      <section class="bottom-grid">
+        <article class="panel"><div class="panel-head"><div><span class="eyebrow">FEDERATED NETWORK</span><h3>Participating nodes</h3></div><span class="tag">2 NODES</span></div><div class="node-row"><div class="node-icon">H</div><div class="node-info"><b>Hospital Alpha</b><small>500 local samples · Simulated</small></div><span class="node-status">READY</span></div><div class="node-row"><div class="node-icon">H</div><div class="node-info"><b>Hospital Beta</b><small>800 local samples · Simulated</small></div><span class="node-status">READY</span></div></article>
+        <article class="panel"><div class="panel-head"><div><span class="eyebrow">PRIVACY POSTURE</span><h3>Protection layers</h3></div><span class="tag warning">DEMO MODE</span></div><div class="privacy-row"><span>Federated learning</span><b class="enabled">IMPLEMENTED</b></div><div class="privacy-row"><span>Secure aggregation</span><b class="pending">NOT IMPLEMENTED</b></div><div class="privacy-row"><span>Differential privacy</span><b class="pending">NOT IMPLEMENTED</b></div><p class="privacy-note">Federated learning alone does not guarantee privacy. This prototype is a simulation, not a production security system.</p></article>
+      </section>
+      <footer>© 2026 TENSORVEIL <span>INTELLIGENCE WITHOUT EXPOSURE.</span><span>PROTOTYPE BUILD 0.1.0</span></footer>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
