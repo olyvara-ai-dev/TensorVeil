@@ -41,6 +41,25 @@ Send the token as an HTTP header: `Authorization: Bearer YOUR_TOKEN`.
 
 A round completes when every registered node has submitted exactly one valid update. The coordinator applies sample-count-weighted averaging.
 
+## Coordinator persistence
+
+The API coordinator persists its state to SQLite by default at `tensorveil.db`
+in the working directory. Override the location with `TENSORVEIL_DB_PATH`:
+
+```bash
+export TENSORVEIL_DB_PATH="$PWD/.tensorveil/coordinator.sqlite3"
+```
+
+The database directory is created automatically. Back up this file as part of
+your development workflow. SQLite persistence retains registered nodes,
+in-progress submissions, global weights, and completed-round history across
+server restarts. Keep the database private: it contains model updates and is
+not encrypted by this prototype.
+
+For isolated in-memory use in Python, construct `Coordinator()` without
+`db_path`. For a persistent coordinator, pass a filesystem path:
+`Coordinator(db_path="tensorveil.db")`.
+
 ## Use the Python node client
 
 The `NodeClient` wraps the authenticated HTTP API. It uses only the Python standard library:
