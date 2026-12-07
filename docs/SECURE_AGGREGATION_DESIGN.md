@@ -132,3 +132,16 @@ The separate module `tensorveil.secure_round` now provides a small lifecycle sta
 The model intentionally accepts submission metadata only. It does not accept or store payloads, authenticate participants, validate cryptographic messages, aggregate updates, or persist state. A future protocol adapter must perform authentication and cryptographic verification before recording a receipt. The model is process-local and is not wired into the web API or existing FedAvg coordinator.
 
 Tests cover valid completion, fixed-roster behavior, metadata mismatches, duplicate and unknown participants, abort behavior, terminal-state enforcement, and invalid configuration.
+
+
+## 10. Protocol-neutral message contracts (implemented; not cryptographic)
+
+The module `tensorveil.secure_protocol` now defines:
+
+- `SecureRoundConfig`: an immutable round configuration with a sorted, fixed roster, protocol version, model parameter count, and deterministic SHA-256 transcript digest.
+- `MaskedUpdateEnvelope`: an immutable message envelope bound to the round ID, protocol version, participant ID, transcript digest, and an opaque message ID. It validates vector shape and finite numeric values and can validate its public metadata against a round configuration.
+- Explicit resource bounds for roster size and parameter count.
+
+The transcript digest provides deterministic metadata binding only. It is public and is **not** a signature, MAC, sender authentication mechanism, replay defense, key exchange, or proof that the vector is actually masked. The message ID is an opaque identifier; replay tracking must be implemented by a future protocol adapter and round store. The envelope currently holds its vector in process memory and does not encrypt or persist it.
+
+These contracts are not connected to the web API or plaintext coordinator. No real secure aggregation is implemented or enabled. A reviewed protocol adapter remains a prerequisite before these envelopes can be accepted from network clients.
