@@ -58,9 +58,9 @@ Separate the existing plaintext FedAvg path from a new secure-round path. Define
 
 The first real protocol version should require all roster members to participate. Do not add dropout recovery until the full-participation protocol is reviewed and tested. Dropout recovery introduces additional secret-sharing and collusion-threshold assumptions.
 
-### Stage B — test-only simulator
+### Stage B — test-only simulator (implemented; not cryptographic)
 
-A simulator may demonstrate the algebra of pairwise mask cancellation with deterministic test masks. It must be isolated from the web API and production code paths, clearly named as insecure test machinery, and never advertise privacy. It is useful only for testing message flow, cancellation, and state transitions.
+The isolated module `tensorveil.secure_aggregation_simulator` demonstrates pairwise mask cancellation with caller-supplied deterministic masks. Each simulated client returns a weighted masked vector without its individual sample count; the aggregation function receives the masked submissions and an approved total count. The module is not connected to the web API or coordinator. It has no key agreement, cryptographic randomness, authentication, dropout recovery, or malicious-client defenses. It is explicitly insecure test machinery and must never be used to protect real updates or advertised as privacy. Its tests cover cancellation, weighted-average equivalence, invalid participants, duplicate submissions, incomplete rounds, malformed masks, and non-finite values.
 
 ### Stage C — reviewed cryptographic implementation
 
@@ -116,10 +116,10 @@ Do not set `secure_aggregation: true` in the dashboard until the reviewed crypto
 
 ## 8. Immediate implementation order
 
-1. Correct the README's outdated security/persistence description and link this design.
-2. Add a protocol-neutral secure-round state model without changing the existing FedAvg path.
-3. Add the isolated test-only mask-cancellation simulator.
-4. Test the simulator and round-abort behavior.
-5. Select a reviewed cryptographic protocol and implementation before building a real secure path.
+1. [x] Correct the README's outdated security/persistence description and link this design.
+2. [ ] Add a protocol-neutral secure-round state model without changing the existing FedAvg path.
+3. [x] Add the isolated test-only mask-cancellation simulator.
+4. [ ] Extend simulator tests with explicit round-abort state behavior.
+5. [ ] Select a reviewed cryptographic protocol and implementation before building a real secure path.
 
-**Current status:** design proposal only. The running TensorVeil coordinator still receives and persists plaintext individual model updates.
+**Current status:** a test-only algebra simulator exists, but no secure-aggregation protocol is implemented or enabled. The running TensorVeil coordinator still receives and persists plaintext individual model updates.
