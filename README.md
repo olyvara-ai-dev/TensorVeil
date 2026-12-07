@@ -100,8 +100,10 @@ TensorVeil is currently a development prototype, not production-ready privacy in
 
 Do not send real sensitive datasets, clinical information, or production model updates to this prototype.
 
-## Secure aggregation design
+## Secure aggregation development
 
 The staged design, threat model, implementation boundaries, and acceptance criteria are documented in [Secure Aggregation Design Proposal](docs/SECURE_AGGREGATION_DESIGN.md).
 
-**Current status:** design proposal only. No secure-aggregation protocol is implemented or enabled.
+An isolated test-only algebra simulator lives in `tensorveil.secure_aggregation_simulator`. It demonstrates pairwise-mask cancellation using caller-supplied deterministic masks and exposes only masked weighted vectors to its aggregation function. It has no key agreement, cryptographic randomness, authentication, dropout recovery, or malicious-client defenses. **It is a teaching/test harness only and must never be used to protect real updates or enabled as a production privacy feature.** Run its tests with `pytest -v tests/test_secure_aggregation_simulator.py`.
+
+**Current status:** an isolated, explicitly insecure test simulator demonstrates pairwise-mask cancellation algebra. It is not connected to the API or coordinator and provides no cryptographic privacy. No secure-aggregation protocol is implemented or enabled.
