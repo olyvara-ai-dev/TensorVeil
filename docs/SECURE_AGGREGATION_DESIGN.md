@@ -123,3 +123,12 @@ Do not set `secure_aggregation: true` in the dashboard until the reviewed crypto
 5. [ ] Select a reviewed cryptographic protocol and implementation before building a real secure path.
 
 **Current status:** a test-only algebra simulator exists, but no secure-aggregation protocol is implemented or enabled. The running TensorVeil coordinator still receives and persists plaintext individual model updates.
+
+
+## 9. Secure-round lifecycle model (implemented; protocol-neutral)
+
+The separate module `tensorveil.secure_round` now provides a small lifecycle state model. It freezes a participant roster, round ID, protocol version, and parameter dimension; records participant submission receipts; marks the round complete only when every roster member has submitted; and supports explicit aborts while rejecting changes to terminal rounds.
+
+The model intentionally accepts submission metadata only. It does not accept or store payloads, authenticate participants, validate cryptographic messages, aggregate updates, or persist state. A future protocol adapter must perform authentication and cryptographic verification before recording a receipt. The model is process-local and is not wired into the web API or existing FedAvg coordinator.
+
+Tests cover valid completion, fixed-roster behavior, metadata mismatches, duplicate and unknown participants, abort behavior, terminal-state enforcement, and invalid configuration.
